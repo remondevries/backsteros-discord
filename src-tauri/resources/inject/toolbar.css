@@ -1,0 +1,77 @@
+/* Minimal Clean UI toggle — switch only, above user avatar */
+#discord-minimal-toolbar {
+  --dm-toggle-accent: #9d9ea4;
+  --dm-toggle-track: #1c1c1a;
+  position: fixed;
+  left: 22px;
+  bottom: 82px;
+  right: auto;
+  top: auto;
+  z-index: 2147483647;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: auto;
+}
+
+#discord-minimal-toolbar .dm-toggle-wrap {
+  display: block;
+  cursor: pointer;
+  margin: 0;
+}
+
+#discord-minimal-toolbar .dm-switch {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+#discord-minimal-toolbar .dm-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+#discord-minimal-toolbar .dm-slider {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  background: var(--dm-toggle-track);
+  border: 1.5px solid var(--dm-toggle-accent);
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+
+#discord-minimal-toolbar .dm-slider::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 4px;
+  top: 4px;
+  background: var(--dm-toggle-accent);
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+  box-shadow: none;
+}
+
+#discord-minimal-toolbar .dm-switch input:checked + .dm-slider {
+  background: var(--dm-toggle-track);
+}
+
+#discord-minimal-toolbar .dm-switch input:checked + .dm-slider::before {
+  transform: translateX(20px);
+}
+
+#discord-minimal-toolbar .dm-switch input:focus-visible + .dm-slider {
+  outline: 2px solid color-mix(in srgb, var(--dm-toggle-accent) 55%, transparent);
+  outline-offset: 2px;
+}

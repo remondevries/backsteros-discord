@@ -1,0 +1,131 @@
+/* All rules apply only when Clean UI is ON (html.discord-minimal-clean) */
+
+/* ── Friends / home sidebar ── */
+html.discord-minimal-clean a[data-list-item-id*="shop"],
+html.discord-minimal-clean a[data-list-item-id*="quests"],
+html.discord-minimal-clean a[data-list-item-id*="nitro"],
+html.discord-minimal-clean a[href="/store"],
+html.discord-minimal-clean a[href="/shop"],
+html.discord-minimal-clean a[href="/quests"],
+html.discord-minimal-clean a[href="/discovery"],
+html.discord-minimal-clean [aria-label="Shop"],
+html.discord-minimal-clean [aria-label="Quests"],
+html.discord-minimal-clean [aria-label="Discover"] {
+  display: none !important;
+}
+
+html.discord-minimal-clean li:has(a[href="/store"]),
+html.discord-minimal-clean li:has(a[href="/shop"]),
+html.discord-minimal-clean li:has(a[href="/quests"]),
+html.discord-minimal-clean li:has(a[data-list-item-id*="shop"]),
+html.discord-minimal-clean li:has(a[data-list-item-id*="quests"]) {
+  display: none !important;
+}
+
+/* ── Guild bar: Download Apps ── */
+html.discord-minimal-clean [aria-label="Download Apps"],
+html.discord-minimal-clean [data-list-item-id*="download"],
+html.discord-minimal-clean a[href="/download"] {
+  display: none !important;
+}
+
+html.discord-minimal-clean li:has([aria-label="Download Apps"]),
+html.discord-minimal-clean div[class*="listItem"]:has([aria-label="Download Apps"]) {
+  display: none !important;
+}
+
+/* ── Server sidebar: Events & Server Boosts ── */
+html.discord-minimal-clean [data-list-item-id*="upcoming-events"],
+html.discord-minimal-clean [data-list-item-id*="guild-boost"],
+html.discord-minimal-clean [data-list-item-id*="server-boost"],
+html.discord-minimal-clean [data-list-item-id*="boosts"],
+html.discord-minimal-clean [aria-label="Events"],
+html.discord-minimal-clean [aria-label="Server Boosts"],
+html.discord-minimal-clean [aria-label="Server Boost"] {
+  display: none !important;
+}
+
+html.discord-minimal-clean li:has([data-list-item-id*="upcoming-events"]),
+html.discord-minimal-clean li:has([data-list-item-id*="boosts"]),
+html.discord-minimal-clean li:has([aria-label="Events"]),
+html.discord-minimal-clean li:has([aria-label="Server Boosts"]),
+html.discord-minimal-clean div[class*="containerDefault"]:has([data-list-item-id*="upcoming-events"]),
+html.discord-minimal-clean div[class*="containerDefault"]:has([data-list-item-id*="boosts"]),
+html.discord-minimal-clean div[class*="sidebarList"] div[class*="container"]:has(div[class*="progressContainer"]) {
+  display: none !important;
+}
+
+/* ── Promo banners (Xbox, Nitro top bar, etc.) ── */
+html.discord-minimal-clean [class*="homeContainer"] [class*="banner"],
+html.discord-minimal-clean [class*="homeContainer"] [class*="hero"],
+html.discord-minimal-clean [class*="homeContainer"] [class*="promo"],
+html.discord-minimal-clean [class*="notice"][class*="colorPremium"],
+html.discord-minimal-clean [class*="itroUpsell"],
+html.discord-minimal-clean [class*="bannerNitro"],
+html.discord-minimal-clean [class*="bannerPremium"],
+html.discord-minimal-clean [class*="channelNotice"],
+html.discord-minimal-clean [class*="upsellBanner"],
+html.discord-minimal-clean [class*="marketingWrapper"],
+html.discord-minimal-clean [class*="marketingHeader"],
+html.discord-minimal-clean [class*="premiumMarketing"],
+html.discord-minimal-clean [data-discord-minimal-hidden="nitro-bar"],
+html.discord-minimal-clean div[class^="base_"] > div[class^="notice"],
+html.discord-minimal-clean div[class^="base_"] > div[class^="notice_"]:has([class*="premiumIcon"]),
+html.discord-minimal-clean div[class^="notice"]:has([class*="premiumIcon"]),
+html.discord-minimal-clean div[class^="notice"]:has([class*="nitroWheel"]),
+html.discord-minimal-clean div[class^="notice"]:has([class*="shinyButton"]),
+html.discord-minimal-clean div[class^="notice"]:has(path[d^="M16.23 12c0 1.29-.95 2.25-2.22 2.25A2.18"]) {
+  display: none !important;
+}
+
+html.discord-minimal-clean {
+  --custom-app-top-bar-height: 0px;
+}
+
+/* ── DM / channel: right profile panel ── */
+html.discord-minimal-clean [class*="userProfileOuter"],
+html.discord-minimal-clean [class*="userProfileSidebar"],
+html.discord-minimal-clean [class*="profilePanel"],
+html.discord-minimal-clean [class*="userProfileModalInner"] {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ── Server member list (right column) ── */
+html.discord-minimal-clean [class*="membersWrap"],
+html.discord-minimal-clean [class*="membersPage"],
+html.discord-minimal-clean aside[aria-label="Members"] {
+  display: none !important;
+}
+
+/* ── Chat input clutter ── */
+html.discord-minimal-clean button[aria-label="Send a gift"],
+html.discord-minimal-clean button[aria-label="Open GIF picker"],
+html.discord-minimal-clean button[aria-label="Open Sticker Picker"],
+html.discord-minimal-clean button[aria-label="Open sticker picker"],
+html.discord-minimal-clean button[aria-label="Apps"],
+html.discord-minimal-clean button[aria-label="Start an Activity"],
+html.discord-minimal-clean [aria-label="Send a gift"] {
+  display: none !important;
+}
+
+/* ── Title bar extras ── */
+html.discord-minimal-clean [aria-label="Help"],
+html.discord-minimal-clean [aria-label="Inbox"],
+html.discord-minimal-clean [aria-label="What's New"] {
+  display: none !important;
+}
+
+/* ── Nitro / quest upsells ── */
+html.discord-minimal-clean [aria-label="Unlock with Nitro"],
+html.discord-minimal-clean [aria-label="Try Nitro"],
+html.discord-minimal-clean div[class*="questsContainer"] > *,
+html.discord-minimal-clean div[class*="premiumFeature"] {
+  display: none !important;
+}
+

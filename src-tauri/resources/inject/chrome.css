@@ -1,0 +1,78 @@
+/* Window chrome — hide Discord title bar; reveal window controls on top-edge hover */
+
+html.discord-minimal-app div[class*="base_"] {
+  --custom-app-top-bar-height: 0px !important;
+  grid-template-rows: [top] 0 [titleBarEnd] min-content [noticeEnd] 1fr [contentEnd] min-content [end] !important;
+}
+
+/* macOS: native overlay traffic lights handle window controls */
+html.discord-minimal-mac div[class*="base_"] > div[class*="bar_"] {
+  display: none !important;
+}
+
+/* macOS: traffic lights stay at top; push guild icons down below them */
+html.discord-minimal-mac {
+  --dm-guild-bar-inset-top: 36px;
+  --dm-guild-bar-width: 84px;
+  --custom-guild-list-width: var(--dm-guild-bar-width) !important;
+}
+
+html.discord-minimal-mac nav[class*="guilds_"],
+html.discord-minimal-mac aside[class*="guilds_"] {
+  width: var(--dm-guild-bar-width) !important;
+  min-width: var(--dm-guild-bar-width) !important;
+  max-width: var(--dm-guild-bar-width) !important;
+  flex: 0 0 var(--dm-guild-bar-width) !important;
+}
+
+html.discord-minimal-mac nav[class*="guilds_"] div[class*="scroller_"] {
+  padding-top: var(--dm-guild-bar-inset-top) !important;
+}
+
+html.discord-minimal-mac div[class*="sidebar_"] > div[class*="panels_"] {
+  width: var(--dm-guild-bar-width) !important;
+  min-width: var(--dm-guild-bar-width) !important;
+  max-width: var(--dm-guild-bar-width) !important;
+}
+
+/* Windows / Linux: auto-hide bar, show only window buttons on hover */
+html.discord-minimal-app:not(.discord-minimal-mac) div[class*="base_"] > div[class*="bar_"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  max-height: 0 !important;
+  overflow: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+html.discord-minimal-app:not(.discord-minimal-mac) div[class*="base_"]:hover > div[class*="bar_"],
+html.discord-minimal-app:not(.discord-minimal-mac) div[class*="base_"] > div[class*="bar_"]:hover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  max-height: 40px !important;
+}
+
+/* Top-edge hover trigger */
+html.discord-minimal-app:not(.discord-minimal-mac) div[class*="base_"]::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  z-index: 2147483646;
+}
+
+/* Hide title, inbox, help, updates — keep window control buttons only */
+html.discord-minimal-app:not(.discord-minimal-mac) div[class*="bar_"] > [class*="title"],
+html.discord-minimal-app:not(.discord-minimal-mac) div[class*="bar_"] > [class*="leading"],
+html.discord-minimal-app:not(.discord-minimal-mac) div[class*="trailing"] > *:not([class*="winButtons"]) {
+  display: none !important;
+}
+
+html.discord-minimal-app:not(.discord-minimal-mac) div[class*="bar_"] [class*="trailing"] {
+  background: none !important;
+  border: none !important;
+  margin-left: auto;
+}

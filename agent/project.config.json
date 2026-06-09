@@ -1,0 +1,118 @@
+{
+  "_comment": "Single project setup file for the agent workflow. Do not duplicate IDs or paths elsewhere.",
+  "projectName": "Discord Minimal",
+  "repo": "https://github.com/remondevries/backsteros-discord.git",
+  "linear": {
+    "defaultProject": "discordUiEnhancement",
+    "team": {
+      "id": "fe9d5770-d3f1-4d9b-b624-68cff62c0b9e",
+      "key": "BOS",
+      "name": "BacksterOS"
+    },
+    "projects": {
+      "discordUiEnhancement": {
+        "id": "2a165da2-ad69-4ff2-a4b3-8b71a26864a5",
+        "name": "Discord UI enhancement",
+        "url": "https://linear.app/lemodesign/project/discord-ui-enhancement-4367669aa1d1"
+      }
+    },
+    "labels": {
+      "repo": {
+        "id": "34acb7d5-709c-4b0e-b029-e7661526171f",
+        "name": "remondevries/backsteros-discord",
+        "group": "repo"
+      },
+      "agentCloud": {
+        "id": "e38ab56f-0154-447c-ac4d-68dd38d7b842",
+        "name": "cloud",
+        "group": "agent"
+      },
+      "agentReview": {
+        "id": "b8886b40-c9ce-46e0-b2ba-1c1c85b99103",
+        "name": "review",
+        "group": "agent"
+      },
+      "agentLocal": {
+        "id": "949b5b87-b577-4313-8da7-086f396bfd4e",
+        "name": "local",
+        "group": "agent"
+      }
+    },
+    "states": {
+      "backlog": {
+        "id": "224bd93e-ca80-448c-a64a-08f69db2c870",
+        "name": "Backlog",
+        "type": "backlog"
+      },
+      "triage": {
+        "id": "c1a2f47a-60d5-4124-9920-3cc8d113a4e4",
+        "name": "Triage",
+        "type": "triage"
+      },
+      "readyToStart": {
+        "id": "71537d61-efaf-4459-9d36-8c66e13906e6",
+        "name": "Ready to Start",
+        "type": "unstarted"
+      },
+      "inProgress": {
+        "id": "d771cc96-5182-4c7e-9a1a-46bc93483900",
+        "name": "In Progress",
+        "type": "started"
+      },
+      "inReview": {
+        "id": "fbd55357-78d9-4a42-852e-45e9f69d4fad",
+        "name": "In Review",
+        "type": "started"
+      },
+      "onHold": {
+        "id": "a4d95856-1481-4482-90d8-3f444cd5543f",
+        "name": "On Hold",
+        "type": "started"
+      },
+      "done": {
+        "id": "2c552a8d-da97-4bc7-8863-c3508506c058",
+        "name": "Done",
+        "type": "completed"
+      },
+      "canceled": {
+        "id": "5075aa4d-5156-44f3-8e5c-88a82ac37072",
+        "name": "Canceled",
+        "type": "canceled"
+      },
+      "duplicate": {
+        "id": "421d44a8-f278-4cdb-8796-ffb9624f5e44",
+        "name": "Duplicate",
+        "type": "duplicate"
+      }
+    },
+    "defaults": {
+      "priority": 4,
+      "assigneeId": "eac047ba-fd17-4eab-b97e-016ecb854693"
+    }
+  },
+  "scope": {
+    "paths": {
+      "localOnly": [
+        "src-tauri/src/**",
+        "src-tauri/Info.plist",
+        "src-tauri/Cargo.toml",
+        "src-tauri/tauri.conf.json"
+      ],
+      "caution": [
+        "src-tauri/resources/inject/**",
+        "src-tauri/hotkeys.json",
+        "src-tauri/icons/**"
+      ],
+      "cloudSafe": [
+        "agent/**",
+        "docs/**",
+        ".github/**",
+        ".cursor/**",
+        "AGENTS.md",
+        "README.md",
+        "package.json",
+        "package-lock.json"
+      ]
+    }
+  }
+}

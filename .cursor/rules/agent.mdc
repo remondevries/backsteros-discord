@@ -1,0 +1,36 @@
+---
+description: Agent router — Linear issue rules (Discord Minimal / backsteros-discord)
+alwaysApply: true
+---
+
+# Agent kit (Discord Minimal)
+
+**Single config:** [`agent/project.config.json`](agent/project.config.json) — Linear UUIDs, scope paths, repo identity. **Never hardcode IDs or paths elsewhere.**
+
+Kit index: **`linear-workflow`** skill · [`agent/linear/verification.md`](agent/linear/verification.md) · Commands: [`AGENTS.md`](AGENTS.md)
+
+---
+
+## Hard stops — Linear
+
+1. Read `agent/project.config.json` before any Linear MCP create/update.
+2. **Description** = original task only. **Open with summary prose — never start with `## Summary` or any heading.** Progress, PR links, handoff → **comments only** — never rewrite the description.
+3. **Never mark Done** on issues you worked on unless the human assignee asks. Prefer **In Review** for handoff.
+4. New issues: exactly **one** agent label — `cloud`, `review`, or `local` (default: **review** for inject/CSS/UI work). Paths: `linear.labels.agentCloud|agentReview|agentLocal.id`.
+5. Do not change team, project, labels, priority, or cancel issues without user approval.
+6. PR links go in **comments**, not the description.
+7. **Git branch:** Before creating a branch or PR, Linear MCP **`get_issue`** → use **`gitBranchName`** exactly. Never invent branch names — wrong names break Linear↔GitHub linking.
+8. **No Cursor attribution** in PR descriptions, commit messages, or Linear comments.
+
+Full playbook: **`linear-workflow`** skill. Per-repo checks: [`agent/linear/verification.md`](agent/linear/verification.md).
+
+---
+
+## Hard stops — Runtime
+
+This repo is a **Tauri desktop app** wrapping Discord. Cloud agents cannot run the packaged app, verify webview injection, voice/camera permissions, or macOS title-bar behavior.
+
+1. Read the Linear issue **agent** label before starting.
+2. Label **`local`** + **cloud agent** → **STOP.** Comment on the issue; work must run locally.
+3. Changes under `src-tauri/resources/inject/**` or `src-tauri/src/**` almost always need **`review`** or **`local`** — default **review** when uncertain.
+4. Path tiers: `agent/project.config.json` → `scope.paths.*` only.

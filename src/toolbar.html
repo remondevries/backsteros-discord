@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toolbar</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #111214;
+        color: #dbdee1;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        user-select: none;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 40px;
+        padding: 0 14px;
+        border-bottom: 1px solid #2b2d31;
+      }
+
+      .title {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .toggle-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toggle-label {
+        font-size: 12px;
+        color: #b5bac1;
+      }
+
+      .switch {
+        position: relative;
+        width: 42px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        inset: 0;
+        cursor: pointer;
+        background: #4e5058;
+        border-radius: 999px;
+        transition: background 0.2s ease;
+      }
+
+      .slider::before {
+        content: "";
+        position: absolute;
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        top: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: transform 0.2s ease;
+      }
+
+      .switch input:checked + .slider {
+        background: #5865f2;
+      }
+
+      .switch input:checked + .slider::before {
+        transform: translateX(18px);
+      }
+
+      .switch input:focus-visible + .slider {
+        outline: 2px solid #5865f2;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span class="title">Discord Minimal</span>
+      <label class="toggle-wrap">
+        <span class="toggle-label">Clean UI</span>
+        <span class="switch">
+          <input type="checkbox" id="minimal-toggle" checked />
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+    <script type="module">
+      import { invoke } from "@tauri-apps/api/core";
+      import { listen } from "@tauri-apps/api/event";
+
+      const toggle = document.getElementById("minimal-toggle");
+
+      toggle.addEventListener("change", async () => {
+        try {
+          await invoke("set_minimal_mode", { minimal: toggle.checked });
+        } catch (error) {
+          console.error("Failed to set minimal mode:", error);
+          toggle.checked = !toggle.checked;
+        }
+      });
+
+      listen("minimal-mode-changed", (event) => {
+        toggle.checked = Boolean(event.payload);
+      });
+
+      try {
+        const minimal = await invoke("get_minimal_mode");
+        toggle.checked = Boolean(minimal);
+      } catch {
+        toggle.checked = true;
+      }
+    </script>
+  </body>
+</html>

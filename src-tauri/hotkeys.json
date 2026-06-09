@@ -1,0 +1,8 @@
+{
+  "toggle_window": "CommandOrControl+Shift+D",
+  "toggle_minimal_ui": "CommandOrControl+Shift+M",
+  "toggle_member_list": "CommandOrControl+Shift+L",
+  "focus_quick_switcher": "CommandOrControl+K",
+  "reload_discord": "CommandOrControl+Shift+R",
+  "toggle_devtools": "CommandOrControl+Alt+I"
+}
